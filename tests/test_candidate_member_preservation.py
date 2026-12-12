@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import sys
+import hashlib
 import unittest
 
 ACCEPTANCE = Path(__file__).parent / "acceptance"
@@ -60,6 +61,19 @@ class OwnerMetadataReconciliationTests(unittest.TestCase):
         old=self.metadata();new=self.metadata();new["setup.json"]["permissions_granted"]=True
         with self.assertRaises(RuntimeError):fixture._verified_skills_owner_metadata(old,new,"prior","prior")
 
+class ShippedFileUpdateTests(unittest.TestCase):
+    def test_only_exact_release_bytes_are_admitted(self):
+        def record(data): return {"type": "file", "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        old, new = {"guide.md": b"old"}.get, {"guide.md": b"new"}.get
+        admit = fixture._admit_shipped_file_updates
+        self.assertEqual(admit({"guide.md": record(b"old")}, {"guide.md": record(b"new")}, old, new),
+                         {"guide.md": record(b"new")})
+        for name, before, after in (("guide.md", b"member edit", b"new"), ("guide.md", b"old", b"other"),
+                                    ("notes.md", b"old", b"new")):
+            with self.subTest(name=name, before=before):
+                self.assertEqual(admit({name: record(before)}, {name: record(after)}, old, new), {name: record(before)})
+        self.assertEqual(admit({"guide.md": record(b"old")}, {}, old, new), {"guide.md": record(b"old")})
+
 class ExtensionRegistrySerializationTests(unittest.TestCase):
     def value(self):
         return {"schema_version":"1.0","extensions":{"member":{"enabled":False,"custom":{"preserve":"yes"}}}}
@@ -93,6 +107,21 @@ class ExtensionRegistrySerializationTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             fixture._admit_registry_serialization(before, after, snapshot, snapshot,
                                                   admitted_extensions=expected)
+
+    def test_only_the_exact_new_version_of_a_named_part_is_admitted(self):
+        before = self.value()
+        before["extensions"]["part"] = {"enabled": True, "version": "1", "note": "member"}
+        snapshot = {"files": {".aiverse/extensions/registry.json": {"sha256": "registry"}}}
+        after = self.value()
+        after["extensions"]["part"] = {"enabled": True, "version": "2", "note": "member"}
+        fixture._admit_registry_serialization(before, after, snapshot, snapshot, admitted_versions={"part": "2"})
+        changed_note = self.value()
+        changed_note["extensions"]["part"] = {"enabled": True, "version": "2"}
+        for versions, document in (({}, after), ({"part": "3"}, after), ({"absent": "2"}, after),
+                                   ({"part": "2"}, changed_note)):
+            with self.subTest(versions=versions), self.assertRaises(RuntimeError):
+                fixture._admit_registry_serialization(before, document, snapshot, snapshot,
+                                                      admitted_versions=versions)
 
     def test_refresh_cannot_admit_an_absent_helper_or_another_build(self):
         before = self.value()

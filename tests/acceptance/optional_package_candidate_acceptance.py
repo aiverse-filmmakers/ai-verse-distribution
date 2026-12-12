@@ -80,6 +80,48 @@ def assert_core_healthy(root: Path, phase: str) -> None:
         )
 
 
+def hook_commands(path: Path) -> list[str]:
+    document = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    return [str(hook.get("command", ""))
+            for groups in document.get("hooks", {}).values() for group in groups for hook in group.get("hooks", [])]
+
+
+def remove_automatic_install(root: Path) -> bool:
+    """From OS 0.3.18 a fresh install adds this package by itself. Take it out the way a member would.
+
+    Only hooks that belong to the package may be there. Removal takes out the Codex hooks. The Claude hooks
+    have their own switch (install.py claude-remove), so any that stay must do nothing: no text, no files.
+    """
+    host_files = [root / ".codex/hooks.json", root / ".claude/settings.local.json"]
+    commands = hook_commands(host_files[0])
+    if not commands:
+        return False
+    owned = f"{PACKAGE_ID}/bridge.py"
+    if any(owned not in command.replace("\\", "/") for command in commands):
+        raise RuntimeError("clean-machine candidate already contains member hook configuration")
+    before = state_snapshot(root)
+    removed = run_aiverse(root, ["upgrade", "--remove-package", PACKAGE_ID, "--apply"])
+    if removed.get("state") != "APPLIED":
+        raise RuntimeError(f"removal of the automatically installed package was not verified: {removed}")
+    if any(owned in command.replace("\\", "/") for command in hook_commands(host_files[0])):
+        raise RuntimeError("package removal left its Codex hooks behind")
+    bridge = root / ".aiverse/extensions" / PACKAGE_ID / "bridge.py"
+    if any(owned in command.replace("\\", "/") for command in hook_commands(host_files[1])):
+        event = {"hook_event_name": "UserPromptSubmit", "session_id": "11111111-1111-4111-8111-111111111111",
+                 "cwd": str(root), "prompt": "synthetic message", "permission_mode": "default"}
+        runtime_before = sorted(str(item) for item in (root / "runtime").rglob("*"))
+        answer = subprocess.run(
+            [sys.executable, str(bridge), "--root", str(root), "--build", digest(bridge), "--harness", "claude", "hook"],
+            input=json.dumps(event), capture_output=True, text=True, encoding="utf-8", timeout=60, check=False)
+        if answer.returncode != 0 or answer.stdout.strip() not in {"", "{}"}:
+            raise RuntimeError(f"a removed package still answers in Claude: {answer.stdout} {answer.stderr}")
+        if sorted(str(item) for item in (root / "runtime").rglob("*")) != runtime_before:
+            raise RuntimeError("a removed package still writes files for Claude")
+    if state_snapshot(root) != before:
+        raise RuntimeError("removal of the automatically installed package changed member-owned state")
+    return True
+
+
 def main() -> None:
     base = Path(os.environ.get("RUNNER_TEMP") or Path.home() / "aiverse-candidate-acceptance")
     root = base / "AI-Verse-core"
@@ -101,6 +143,8 @@ def main() -> None:
     marker = root / "operator" / "context" / "qualification-preservation-marker.txt"
     marker.parent.mkdir(parents=True, exist_ok=True)
     marker.write_text("member-owned synthetic state\n", encoding="utf-8")
+
+    automatic_install_removed = remove_automatic_install(root)
 
     registry_path = root / ".aiverse" / "extensions" / "registry.json"
     registry_path.parent.mkdir(parents=True, exist_ok=True)
@@ -133,7 +177,7 @@ def main() -> None:
 
     hooks_path = root / ".codex" / "hooks.json"
     hooks_path.parent.mkdir(parents=True, exist_ok=True)
-    if hooks_path.exists():
+    if hooks_path.exists() and hook_commands(hooks_path):
         raise RuntimeError("clean-machine candidate already contains member hook configuration")
     unrelated_hook = {"type": "command", "command": "external-owner-hook"}
     hooks_path.write_text(
@@ -304,6 +348,7 @@ def main() -> None:
         "platforms": list(package.qualified_platforms),
         "catalog_pin_verified": True,
         "install_setup_doctor_remove": True,
+        "automatic_install_removed_first": automatic_install_removed,
         "approval_left_pending": True,
         "read_only_checks": True,
         "member_state_preserved": True,

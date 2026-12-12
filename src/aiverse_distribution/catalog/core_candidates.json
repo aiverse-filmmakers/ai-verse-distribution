@@ -787,6 +787,130 @@
           "detail": "Retired skill names point to the skill that replaced them."
         }
       ]
+    },
+    {
+      "id": "core-os-0.3.20-candidate-2026-12-12",
+      "profile": "core",
+      "status": "released",
+      "created_at": "2026-12-12",
+      "classification": "explicit-install-qualification-candidate",
+      "promotion": {
+        "default_channel": false,
+        "automatic_update": false,
+        "cross_release_transition_admitted": false
+      },
+      "runtime_requirements": {
+        "git_lfs": true
+      },
+      "components": [
+        {
+          "id": "ai-verse-os",
+          "repository": "https://github.com/aiverse-filmmakers/AI-Verse-OS.git",
+          "revision": "2218d57464251e78a81126d1785a1f511fd3952c",
+          "install_order": 10
+        },
+        {
+          "id": "ai-verse-brain",
+          "repository": "https://github.com/aiverse-filmmakers/AI-Verse-Brain.git",
+          "revision": "90dd325b1d722fdb94aa0abd8744e976aaef38f1",
+          "install_order": 20
+        },
+        {
+          "id": "ai-verse-memory",
+          "repository": "https://github.com/aiverse-filmmakers/AI-Verse-Memory.git",
+          "revision": "1cafa3df05b427c3cce83ef43551762e326120b1",
+          "install_order": 30
+        },
+        {
+          "id": "ai-verse-skills",
+          "repository": "https://github.com/aiverse-filmmakers/AI-Verse-Skills.git",
+          "revision": "92ae1b48fdbd6b9a2599a2457e1966193a99197c",
+          "install_order": 40
+        },
+        {
+          "id": "ai-verse-data",
+          "repository": "https://github.com/aiverse-filmmakers/AI-Verse-Data.git",
+          "revision": "723284b931159d0880aed60e67a9af2f87abf8f1",
+          "install_order": 50,
+          "dependency_lock": {
+            "scheme": "distribution-companion-npm-lock-v1",
+            "manifest": "ai-verse-data/723284b931159d0880aed60e67a9af2f87abf8f1/lock.json",
+            "manifest_sha256": "d0ab44e9f3840c23606fcad16747a9212d34810afa56ddb3862053a6a64dbfe3"
+          }
+        }
+      ],
+      "optional_packages": [
+        {
+          "id": "ai-verse-codex-learning",
+          "owner_component": "ai-verse-os",
+          "source_revision": "2218d57464251e78a81126d1785a1f511fd3952c",
+          "source_path": "system/extensions/packages/ai-verse-codex-learning",
+          "version": "0.3.0-local",
+          "manifest_sha256": "2e631d858507dca24b1449e7a972f1dcbf06897cf43db3a8f75c1217b572cbab",
+          "files": {
+            "bridge.py": "e156432fb432937354e784e1036a02c57338be61271b8564b5798739e7735910",
+            "lifecycle.py": "0bfdd974324fdd41ac8203dbc18a132a8d21acc23d679f0cbc79c7856291cefa",
+            "install.py": "b87eff24161e07fd74e9c78e327ffa34fa5aa4ffc7bd44770d484a16454b6e72",
+            "maintenance.py": "812666fc6ce4eb19cd33a310e3b3a2074483a2fc57a226cf859932df1081f2e6",
+            "inspect_runtime.py": "be384afb82d3d78a0f4b084d81e5f730b764e888a601d05a0f1f8b94e6cf805f",
+            "INSTRUCTIONS.md": "b6fbf8b09b6bedf4078948ce43c4b539d8e52e4bacc0cb994c2a54ba9be00407",
+            "README.md": "99c26e42d503e7bb8b2c68ab1bbf377429f713b65f7ad47510eb15a035304093",
+            "REVIEW-SCHEMA.md": "8b8bb54c08ba79d945a956bcdd41a240efaace270f2903b837cadee571c60a6d",
+            "SETUP.md": "af7215c2e0f25e9a9e4713eff8dace1bd10bf518822317a3f81aee90b67ad3a1",
+            "intent.py": "f418171e744ce5a8a288a2683cc6c21c319aa478ba9cbe5a2e43657440de5e49",
+            "brain_read.py": "be53f0eebbb312570079d474e8b8156375ede0c68ee2ca0301378b2a2a8cead1",
+            "INTENT.md": "2cd30c4aa95644d75d4b70ef2ec2bfe4a11aab5995d223edc78613cda72ebaa7",
+            "reflect.py": "43c76461f2b52475bbea7b40de18d35d1542c2f0cbd02127045d52cf6f5b40bf",
+            "claude_transcript.py": "d41155882c3399619977563cec302b62c4fcf99d09913f29612bd6bd26727695",
+            "chat_archive.py": "0354e004591d4b9fad98da69ffd37ce0f1062be0aed06c7dd84f29566e1081b6",
+            "claude_capture.py": "2624847f9121c06ec6b665fee061645f3d102382314c63921df56c44ee7d4481",
+            "prospective_capture.py": "5d03c57208165e73af97ebc85e68be939b7bd1aae4b1b2792b42615107f4f48a"
+          },
+          "qualified_platforms": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "host_api": {
+            "codex_hooks": "command-v1"
+          }
+        }
+      ],
+      "authority": {
+        "grants_permissions": false,
+        "transfers_brain_strategy": false,
+        "initializes_all_workspaces": false
+      },
+      "lineage": {
+        "parent": "core-os-0.3.17-candidate-2026-11-15",
+        "policy": "same-or-descendant"
+      },
+      "whats_new": [
+        {
+          "title": "Save your chats, if you want to",
+          "detail": "Setup asks once. It stays off unless you say yes, and passwords and keys it recognises are taken out before anything is saved."
+        },
+        {
+          "title": "Approve new skills in the chat",
+          "detail": "When your OS learns a skill, you can read it, approve it, reject it or undo it in plain words."
+        },
+        {
+          "title": "A warning about cloud folders",
+          "detail": "If iCloud, OneDrive, Dropbox or Google Drive looks after your OS folder, it tells you and says what to do."
+        },
+        {
+          "title": "Easier setup with Claude Code",
+          "detail": "Install now connects your OS to Claude Code by itself and tells you the steps only you can do."
+        },
+        {
+          "title": "One safe place for API keys",
+          "detail": "Keys live in one private file that is never shared."
+        },
+        {
+          "title": "Safer and steadier",
+          "detail": "Many fixes across OS, Brain, Memory, Skills and Data, including safer file writes and better Windows support."
+        }
+      ]
     }
   ],
   "compatibility": {
@@ -944,6 +1068,26 @@
       "rollback_to": [
         "core-os-0.3.16-candidate-2026-11-14"
       ]
+    },
+    "core-os-0.3.20-candidate-2026-12-12": {
+      "profile": "core",
+      "status": "released",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "python_min": "3.11",
+      "node_min": "22.23.3",
+      "state_rule": "owner-preserved",
+      "rollback_rule": "software-only-owner-state-preserved",
+      "update_from": [
+        "core-os-0.3.17-candidate-2026-11-15",
+        "core-os-0.3.20-candidate-2026-12-12"
+      ],
+      "rollback_to": [
+        "core-os-0.3.20-candidate-2026-12-12"
+      ]
     }
   },
   "candidate_evidence": {
@@ -978,6 +1122,10 @@
     "core-os-0.3.16-candidate-2026-11-14": {
       "path": "qualification/core-os-0.3.16-candidate-2026-11-14/candidate-evidence.json",
       "sha256": "fa8b75a4df493b621b6d58c0fe60fe5664b154f84ee7c3b18fee96bd5fd453d3"
+    },
+    "core-os-0.3.20-candidate-2026-12-12": {
+      "path": "qualification/core-os-0.3.20-candidate-2026-12-12/candidate-evidence.json",
+      "sha256": "7915bc458d4f36429e761e7f8874ea5edf789f25004ccbecd2183f14401d8a50"
     }
   }
 }
