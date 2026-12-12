@@ -1,0 +1,31 @@
+{
+  "schema_version": "aiverse.distribution-core-promotion/v1",
+  "release_id": "core-os-0.3.20-candidate-2026-12-12",
+  "previous_release_id": "core-os-0.3.17-candidate-2026-11-15",
+  "status": "applied",
+  "mode": "normal",
+  "qualification": {
+    "schema_version": "aiverse.distribution-whole-product-qualification/v1",
+    "ref": "qualification/core-os-0.3.20-candidate-2026-12-12/whole-product-qualification.json",
+    "sha256": "0a7e5bce3a0ab6f2300e2eb10581588d78614418c88f59c57a473d81a9f1828e"
+  },
+  "system_sync": {
+    "status": "synchronized",
+    "repository_state_sha256": "b6e71e87057da29322ac30f75702eaad27ab89d8703cb02e3fc68d5166a3773e",
+    "debt_ids": []
+  },
+  "writes": [
+    "src/aiverse_distribution/catalog/core_promotions.json",
+    "src/aiverse_distribution/catalog/core_candidates.json",
+    "release-sets/core-os-0.3.20-candidate-2026-12-12.json",
+    "qualification/core-os-0.3.20-candidate-2026-12-12/release-receipt.json",
+    "qualification/core-os-0.3.20-candidate-2026-12-12/promotion.json"
+  ],
+  "authority": {
+    "promotion_decision": true,
+    "registry_authority": false,
+    "repository_state_authority": false,
+    "owner_acceptance_authority": false,
+    "member_state_authority": false
+  }
+}

@@ -9,8 +9,8 @@ from aiverse_distribution.release_catalog import DistributionError
 
 
 STABLE = "core-stable-2026-10-10"
-CURRENT = "core-os-0.3.17-candidate-2026-11-15"
-PREVIOUS = "core-os-0.3.16-candidate-2026-11-14-v2"
+CURRENT = "core-os-0.3.20-candidate-2026-12-12"
+PREVIOUS = "core-os-0.3.17-candidate-2026-11-15"
 
 
 class CoreUpdateResolverTests(unittest.TestCase):

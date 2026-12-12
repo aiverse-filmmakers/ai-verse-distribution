@@ -10,12 +10,12 @@ class RepositoryNetworkWorkflowTests(unittest.TestCase):
     def test_workflow_pins_exact_network_and_runs_read_only_harness(self):
         text = WORKFLOW.read_text(encoding="utf-8")
         for revision in (
-            "c9bbf02ffd37467034d5c7a2e0381cde30f4da74",
-            "86c9acc63ba0f69e8460bbd55a39416bb5ad1be8",
-            "32cae304861bb0c897a64dd0931bead516d22833",
-            "0fdf94f64d6283912e2418706a10db4cdc1340d5",
-            "1e1bc98ed47d73c5f6b15096219edb75462a033d",
-            "67b8b061429153b991b61d4099aad101d10c3d90",
+            "38724e9a985518c525d6c0cc407184c8dcd5f40b",
+            "db1561437d0f3dbc5c8727775a78697aed4b8308",
+            "9db8b7b42d9dffc6ad5b1da91529343c9f124557",
+            "8d549b41a0892116bae979bcf37f59f02a23b0e3",
+            "334f1b2721e7efceddca8062844bf0d0b54c9cce",
+            "4b08572eb18aa41e70794cdc9dcdc0829875126c",
         ):
             self.assertIn(f"ref: {revision}", text)
 

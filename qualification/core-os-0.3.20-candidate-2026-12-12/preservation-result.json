@@ -1,0 +1,150 @@
+{
+ "schema_version": "ai-verse.release-preservation/v1",
+ "source_release_set": "core-os-0.3.17-candidate-2026-11-15",
+ "target_release_set": "core-os-0.3.20-candidate-2026-12-12",
+ "target_distribution_revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+ "supported_platforms": [
+  "linux",
+  "macos",
+  "windows"
+ ],
+ "safe_for_update": true,
+ "platform_acceptance": {
+  "linux": "pass",
+  "macos": "pass",
+  "windows": "pass"
+ },
+ "clean_install": "pass",
+ "upgrade": "pass",
+ "restart_recovery": "pass",
+ "state_preservation": {
+  "brain": "pass",
+  "memory": "pass",
+  "data": "pass",
+  "skills": "pass",
+  "bots": "not-applicable",
+  "token": "not-applicable",
+  "workspace": "pass",
+  "user_files": "pass"
+ },
+ "authority_preservation": "pass",
+ "migration": {
+  "status": "none",
+  "owner_evidence": []
+ },
+ "rollback": {
+  "software_rollback": "blocked"
+ },
+ "negative_tests": {
+  "unsupported_migration": "pass",
+  "user_file_collision": "pass",
+  "disabled_component": "pass",
+  "permission_floor": "pass",
+  "brain_ownership": "pass",
+  "partial_failure": "pass",
+  "wrong_release_sha": "pass"
+ },
+ "evidence": [
+  {
+   "kind": "clean-machine-os-0320-candidate-acceptance",
+   "status": "pass",
+   "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+   "tested_revision": "cf4a0d52d12a40c78eefe303b5624f84e878c130",
+   "run_id": 48999594524,
+   "job_id": 150712875153,
+   "url": "https://github.com/aiverse-filmmakers/ai-verse-distribution/actions/runs/48999594524/job/150712875153",
+   "platform": "linux"
+  },
+  {
+   "kind": "distribution-unit-regression-and-fail-closed-suite",
+   "status": "pass",
+   "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+   "tested_revision": "cf4a0d52d12a40c78eefe303b5624f84e878c130",
+   "run_id": 48999594418,
+   "job_id": 150712874913,
+   "url": "https://github.com/aiverse-filmmakers/ai-verse-distribution/actions/runs/48999594418/job/150712874913",
+   "platform": "linux"
+  },
+  {
+   "kind": "distribution-composed-regression",
+   "status": "pass",
+   "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+   "tested_revision": "cf4a0d52d12a40c78eefe303b5624f84e878c130",
+   "run_id": 48999594521,
+   "job_id": 150712874782,
+   "url": "https://github.com/aiverse-filmmakers/ai-verse-distribution/actions/runs/48999594521/job/150712874782",
+   "platform": "linux"
+  },
+  {
+   "kind": "clean-machine-os-0320-candidate-acceptance",
+   "status": "pass",
+   "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+   "tested_revision": "cf4a0d52d12a40c78eefe303b5624f84e878c130",
+   "run_id": 48999594524,
+   "job_id": 150712875209,
+   "url": "https://github.com/aiverse-filmmakers/ai-verse-distribution/actions/runs/48999594524/job/150712875209",
+   "platform": "macos"
+  },
+  {
+   "kind": "distribution-unit-regression-and-fail-closed-suite",
+   "status": "pass",
+   "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+   "tested_revision": "cf4a0d52d12a40c78eefe303b5624f84e878c130",
+   "run_id": 48999594418,
+   "job_id": 150712874929,
+   "url": "https://github.com/aiverse-filmmakers/ai-verse-distribution/actions/runs/48999594418/job/150712874929",
+   "platform": "macos"
+  },
+  {
+   "kind": "distribution-composed-regression",
+   "status": "pass",
+   "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+   "tested_revision": "cf4a0d52d12a40c78eefe303b5624f84e878c130",
+   "run_id": 48999594521,
+   "job_id": 150712874812,
+   "url": "https://github.com/aiverse-filmmakers/ai-verse-distribution/actions/runs/48999594521/job/150712874812",
+   "platform": "macos"
+  },
+  {
+   "kind": "clean-machine-os-0320-candidate-acceptance",
+   "status": "pass",
+   "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+   "tested_revision": "cf4a0d52d12a40c78eefe303b5624f84e878c130",
+   "run_id": 48999594524,
+   "job_id": 150712875092,
+   "url": "https://github.com/aiverse-filmmakers/ai-verse-distribution/actions/runs/48999594524/job/150712875092",
+   "platform": "windows"
+  },
+  {
+   "kind": "distribution-unit-regression-and-fail-closed-suite",
+   "status": "pass",
+   "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+   "tested_revision": "cf4a0d52d12a40c78eefe303b5624f84e878c130",
+   "run_id": 48999594418,
+   "job_id": 150712875061,
+   "url": "https://github.com/aiverse-filmmakers/ai-verse-distribution/actions/runs/48999594418/job/150712875061",
+   "platform": "windows"
+  },
+  {
+   "kind": "distribution-composed-regression",
+   "status": "pass",
+   "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+   "tested_revision": "cf4a0d52d12a40c78eefe303b5624f84e878c130",
+   "run_id": 48999594521,
+   "job_id": 150712874427,
+   "url": "https://github.com/aiverse-filmmakers/ai-verse-distribution/actions/runs/48999594521/job/150712874427",
+   "platform": "windows"
+  }
+ ],
+ "semantics": {
+  "acceptance_evidence_only": true,
+  "duplicates_canonical_state": false
+ },
+ "coverage_notes": {
+  "revision_binding": "Immutable candidate definition f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef; actual executable qualification and unit/composed regressions tested exact PR head cf4a0d52d12a40c78eefe303b5624f84e878c130, merged as e97a25c9339fbca9232139b89a903c13fd0f7da3.",
+  "candidate_acceptance": "All three supported platforms passed fresh install, owner status/doctor/health, populated member update from 0.3.17, the optional learning package (the copy a fresh install adds is removed, then added, updated and removed again), the 0.3.20 friendly label, and library skills listed in .claude/skills and .agents/skills after install and after update.",
+  "restart_recovery": "Fail closed recovery unit and composed regressions passed on all three platforms. No separate populated platform updater interruption drill is claimed.",
+  "test_admission": "Pre promotion populated update used contained synthetic admission only inside the disposable test tool stack. It is not shipped and is not reused as promotion evidence.",
+  "prior_attempt": "A local trial before qualification found that OS 7acfd02 reported itself unhealthy after the learning package was removed. OS PR 177 fixed it and 0.3.20 was defined at the fixed revision 2218d57."
+ }
+}

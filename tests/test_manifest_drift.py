@@ -6,7 +6,7 @@ from aiverse_distribution.release_catalog import Catalog
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CURRENT_CORE = "core-os-0.3.17-candidate-2026-11-15"
+CURRENT_CORE = "core-os-0.3.20-candidate-2026-12-12"
 
 
 class ManifestDriftTests(unittest.TestCase):

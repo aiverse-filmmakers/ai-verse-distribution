@@ -3,7 +3,7 @@ import unittest
 from aiverse_distribution.release_catalog import Catalog, CatalogValidationError, ReleaseBlockedError
 
 
-CURRENT_CORE = "core-os-0.3.17-candidate-2026-11-15"
+CURRENT_CORE = "core-os-0.3.20-candidate-2026-12-12"
 
 
 class CatalogTests(unittest.TestCase):
@@ -16,11 +16,11 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(
             {component.id: component.revision for component in release.components},
             {
-                "ai-verse-os": "ce3ae963ba1b2d9cecfc4f35896b4838eec472c9",
-                "ai-verse-brain": "14ded0120c11362024864d50d47f1996e66530e8",
-                "ai-verse-memory": "181bf983fcfdd2646aedf0251a0c085bf288dcd8",
-                "ai-verse-skills": "8651b310ce03f0b8acd71ed1f7c1920b450adcae",
-                "ai-verse-data": "f8978f8f7a1bc94edecddc2662112233289159a3",
+                "ai-verse-os": "2218d57464251e78a81126d1785a1f511fd3952c",
+                "ai-verse-brain": "90dd325b1d722fdb94aa0abd8744e976aaef38f1",
+                "ai-verse-memory": "1cafa3df05b427c3cce83ef43551762e326120b1",
+                "ai-verse-skills": "92ae1b48fdbd6b9a2599a2457e1966193a99197c",
+                "ai-verse-data": "723284b931159d0880aed60e67a9af2f87abf8f1",
             },
         )
         self.assertEqual(self.catalog.release_data["channels"]["core"], release.id)

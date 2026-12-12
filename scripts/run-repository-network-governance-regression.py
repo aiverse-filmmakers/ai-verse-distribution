@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Callable
 
 
-EXPECTED_SYSTEM_REVISION = "c9bbf02ffd37467034d5c7a2e0381cde30f4da74"
+EXPECTED_SYSTEM_REVISION = "38724e9a985518c525d6c0cc407184c8dcd5f40b"
 CORE_PROFILE = "core"
 CORE_OWNER_KEYS = {
     "ai-verse-os": "os",
