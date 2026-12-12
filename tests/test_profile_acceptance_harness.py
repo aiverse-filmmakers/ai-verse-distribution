@@ -88,9 +88,12 @@ class HistoricalLabelExpectationTests(unittest.TestCase):
         previous_0316 = workflow.split("  os-0316-release:", 1)[1].split("  os-0317-release:", 1)[0]
         self.assertIn("AI_VERSE_ACCEPTANCE_OS_REVISION: 2060fe7764cfe0a7483737840c48ca1ae4520e4c", previous_0316)
         self.assertNotIn("AI_VERSE_ACCEPTANCE_EXPECT_OS_VERSION:", previous_0316)
-        current = workflow.split("  os-0317-release:", 1)[1]
-        self.assertIn("AI_VERSE_ACCEPTANCE_OS_REVISION: ce3ae963ba1b2d9cecfc4f35896b4838eec472c9", current)
-        self.assertIn("AI_VERSE_ACCEPTANCE_EXPECT_OS_VERSION: 0.3.17", current)
+        previous_0317 = workflow.split("  os-0317-release:", 1)[1].split("  os-0320-release:", 1)[0]
+        self.assertIn("AI_VERSE_ACCEPTANCE_OS_REVISION: ce3ae963ba1b2d9cecfc4f35896b4838eec472c9", previous_0317)
+        self.assertNotIn("AI_VERSE_ACCEPTANCE_EXPECT_OS_VERSION:", previous_0317)
+        current = workflow.split("  os-0320-release:", 1)[1]
+        self.assertIn("AI_VERSE_ACCEPTANCE_OS_REVISION: 2218d57464251e78a81126d1785a1f511fd3952c", current)
+        self.assertIn("AI_VERSE_ACCEPTANCE_EXPECT_OS_VERSION: 0.3.20", current)
 
 
 class CandidateTransitionFixtureTests(unittest.TestCase):

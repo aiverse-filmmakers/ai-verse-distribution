@@ -189,7 +189,7 @@ def _install_test_transition(layout: ProjectLayout) -> None:
 
 
 def _admit_registry_serialization(before_document, after_document, before_snapshot, after_snapshot,
-                                  *, admitted_extensions=None):
+                                  *, admitted_extensions=None, admitted_versions=None):
     if (not isinstance(before_document, dict) or before_document.get("schema_version") != "1.0"
             or not isinstance(before_document.get("extensions"), dict)):
         raise RuntimeError("Core update changed extension registration values or member metadata")
@@ -198,6 +198,11 @@ def _admit_registry_serialization(before_document, after_document, before_snapsh
         if package_id not in expected["extensions"]:
             raise RuntimeError("Core update unexpectedly installed an absent helper")
         expected["extensions"][package_id] = registration
+    # A part that ships a new version states it here. Only the exact version named for this release is accepted.
+    for component_id, version in (admitted_versions or {}).items():
+        if component_id not in expected["extensions"]:
+            raise RuntimeError("Core update unexpectedly registered an absent part")
+        expected["extensions"][component_id]["version"] = version
     if expected != after_document:
         raise RuntimeError("Core update changed extension registration values or member metadata")
     result = dict(before_snapshot)
@@ -207,6 +212,32 @@ def _admit_registry_serialization(before_document, after_document, before_snapsh
         raise RuntimeError("extension registry missing before or after update")
     result["files"][name] = after_snapshot["files"][name]
     return result
+
+
+def _admit_shipped_file_updates(before, after, shipped_before, shipped_after):
+    """Admit a changed file only when both versions are the exact bytes the two OS releases ship.
+
+    shipped_before and shipped_after take a path and return that release's bytes, or None.
+    A file that the member edited or added never matches, so it must still stay exact.
+    """
+    expected = dict(before)
+    for name, record in after.items():
+        prior = before.get(name)
+        if prior == record or not prior or prior.get("type") != "file" or record.get("type") != "file":
+            continue
+        old, new = shipped_before(name), shipped_after(name)
+        if (old is not None and new is not None and hashlib.sha256(old).hexdigest() == prior["sha256"]
+                and hashlib.sha256(new).hexdigest() == record["sha256"]):
+            expected[name] = record
+    return expected
+
+
+def _shipped_bytes(project, revision):
+    def read(name):
+        found = subprocess.run(["git", "-C", str(project), "cat-file", "--filters", f"{revision}:{name}"],
+                               capture_output=True, check=False)
+        return found.stdout if found.returncode == 0 else None
+    return read
 
 
 def _verified_helper_refresh(project, package, update, prior_registration, prior_settings):
@@ -595,7 +626,19 @@ def main() -> int:
             helper_settings_before)
     other_state_before = _admit_registry_serialization(
         extension_registry_before, extension_registry_after, other_state_before, after,
-        admitted_extensions=admitted_extensions)
+        admitted_extensions=admitted_extensions,
+        admitted_versions=json.loads(os.environ.get("AI_VERSE_ACCEPTANCE_EXPECTED_REGISTRY_VERSIONS", "{}")))
+    prior_os = next(item.revision for item in Catalog().get_release(CURRENT_RELEASE, require_released=True).components
+                    if item.id == "ai-verse-os")
+    other_state_before["files"] = _admit_shipped_file_updates(
+        other_state_before["files"], after["files"],
+        _shipped_bytes(project, prior_os), _shipped_bytes(project, expected_refs["ai-verse-os"]))
+    # Name what differs, so a failed run on another computer can be understood from its log.
+    expected_files, actual_files = other_state_before.get("files") or {}, after.get("files") or {}
+    differing = sorted(name for name in set(expected_files) | set(actual_files)
+                       if expected_files.get(name) != actual_files.get(name))
+    if differing:
+        print(json.dumps({"changed_member_files": differing[:40]}), file=sys.stderr)
     require_member_state_preserved(other_state_before, after)
 
     blocked = _run_project(layout, "rollback", "--to", CURRENT_RELEASE, "--apply", expect=2)
