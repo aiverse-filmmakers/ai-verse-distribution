@@ -1122,6 +1122,10 @@
     "core-os-0.3.16-candidate-2026-11-14": {
       "path": "qualification/core-os-0.3.16-candidate-2026-11-14/candidate-evidence.json",
       "sha256": "fa8b75a4df493b621b6d58c0fe60fe5664b154f84ee7c3b18fee96bd5fd453d3"
+    },
+    "core-os-0.3.20-candidate-2026-12-12": {
+      "path": "qualification/core-os-0.3.20-candidate-2026-12-12/candidate-evidence.json",
+      "sha256": "7915bc458d4f36429e761e7f8874ea5edf789f25004ccbecd2183f14401d8a50"
     }
   }
 }
