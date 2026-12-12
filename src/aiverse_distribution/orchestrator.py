@@ -13,6 +13,7 @@ from typing import Any, Dict, Iterable, List, Optional
 
 from .adapters import (
     UnsupportedLifecycle,
+    fetch_skills,
     owner_doctor,
     owner_enablement,
     owner_install,
@@ -198,9 +199,7 @@ class Orchestrator:
     def _prepare_skills(self, source: Path) -> None:
         # Package installation is authority-neutral. It creates/verifies the Skills-owned
         # immutable provider generation but does not grant host permission.
-        root = os.environ.get("AI_VERSE_SKILLS_ROOT")
-        options = ["--root", str(Path(root).expanduser().resolve())] if root else []
-        run([sys.executable, str(source / "installer" / "aiverse_skills.py"), *options, "install"], cwd=source)
+        fetch_skills(source, "install", runner=run)
 
     @staticmethod
     def _sha256_bytes(data: bytes) -> str:

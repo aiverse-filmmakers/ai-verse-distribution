@@ -7,8 +7,10 @@ import json
 import os
 import shlex
 import subprocess
+import sys
 from pathlib import Path
 
+from .adapters import PARTIAL_SKILLS_NOTE
 from .lifecycle_payload import (
     LifecycleVerb,
     build_project_file_evidence,
@@ -270,6 +272,9 @@ def _prepare_managed_npm_shim(
 
 def _child_json(python: Path, arguments: list[str], environment: dict) -> dict:
     result = run([str(python), "-I", "-B", "-m", "aiverse_distribution.entrypoint", *arguments, "--json"], env=environment)
+    for line in result.stderr.splitlines():
+        if line.startswith(PARTIAL_SKILLS_NOTE):
+            print(line, file=sys.stderr, flush=True)
     try:
         return json.loads(result.stdout)
     except ValueError as exc:
