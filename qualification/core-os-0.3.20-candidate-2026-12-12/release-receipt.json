@@ -1,0 +1,324 @@
+{
+  "schema_version": "aiverse.distribution-release-receipt/v1",
+  "release_id": "core-os-0.3.20-candidate-2026-12-12",
+  "profile": "core",
+  "status": "bound",
+  "distribution_revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+  "release_set": {
+    "path": "release-sets/core-os-0.3.20-candidate-2026-12-12.json",
+    "sha256": "bdbc07e463888ee17dd93c9c45429aee0c324054a2ae64a74b8293c808daa6df"
+  },
+  "components": [
+    {
+      "component_id": "ai-verse-os",
+      "repository": "https://github.com/aiverse-filmmakers/AI-Verse-OS.git",
+      "revision": "2218d57464251e78a81126d1785a1f511fd3952c",
+      "install_order": 10,
+      "descriptor": {
+        "path": "release/component-release.json",
+        "source_revision": "db1561437d0f3dbc5c8727775a78697aed4b8308",
+        "sha256": "949a0adb356e24e59348d20c9d500e996e96ef720476de38b7a7dc0f6439450e"
+      },
+      "owner_acceptance": {
+        "kind": "component-release-descriptor-native-ci",
+        "evidence_revision": "db1561437d0f3dbc5c8727775a78697aed4b8308",
+        "workflow": "Repository QC",
+        "run_id": 48997510371,
+        "result": "success"
+      }
+    },
+    {
+      "component_id": "ai-verse-brain",
+      "repository": "https://github.com/aiverse-filmmakers/AI-Verse-Brain.git",
+      "revision": "90dd325b1d722fdb94aa0abd8744e976aaef38f1",
+      "install_order": 20,
+      "descriptor": {
+        "path": "release/component-release.json",
+        "source_revision": "9db8b7b42d9dffc6ad5b1da91529343c9f124557",
+        "sha256": "3aa8382eeec58e10c2fa20effce563d5cad87f90d4f69065ffd7de79e9c6ac49"
+      },
+      "owner_acceptance": {
+        "kind": "component-release-descriptor-native-ci",
+        "evidence_revision": "9db8b7b42d9dffc6ad5b1da91529343c9f124557",
+        "workflow": "CI",
+        "run_id": 48829435541,
+        "result": "success"
+      }
+    },
+    {
+      "component_id": "ai-verse-memory",
+      "repository": "https://github.com/aiverse-filmmakers/AI-Verse-Memory.git",
+      "revision": "1cafa3df05b427c3cce83ef43551762e326120b1",
+      "install_order": 30,
+      "descriptor": {
+        "path": "release/component-release.json",
+        "source_revision": "8d549b41a0892116bae979bcf37f59f02a23b0e3",
+        "sha256": "8cafd8f2884514b35480e785ac7692f6d032361ed8ea888616462cb54f7b3f8b"
+      },
+      "owner_acceptance": {
+        "kind": "component-release-descriptor-native-ci",
+        "evidence_revision": "8d549b41a0892116bae979bcf37f59f02a23b0e3",
+        "workflow": "Test",
+        "run_id": 48833192725,
+        "result": "success"
+      }
+    },
+    {
+      "component_id": "ai-verse-skills",
+      "repository": "https://github.com/aiverse-filmmakers/AI-Verse-Skills.git",
+      "revision": "92ae1b48fdbd6b9a2599a2457e1966193a99197c",
+      "install_order": 40,
+      "descriptor": {
+        "path": "release/component-release.json",
+        "source_revision": "334f1b2721e7efceddca8062844bf0d0b54c9cce",
+        "sha256": "dbafca23d1b1016f6e9c44fb0c4884da8924afb07beae88ce17302935f2d08a4"
+      },
+      "owner_acceptance": {
+        "kind": "component-release-descriptor-native-ci",
+        "evidence_revision": "334f1b2721e7efceddca8062844bf0d0b54c9cce",
+        "workflow": "Validate AI-Verse Skills",
+        "run_id": 48829446308,
+        "result": "success"
+      }
+    },
+    {
+      "component_id": "ai-verse-data",
+      "repository": "https://github.com/aiverse-filmmakers/AI-Verse-Data.git",
+      "revision": "723284b931159d0880aed60e67a9af2f87abf8f1",
+      "install_order": 50,
+      "descriptor": {
+        "path": "release/component-release.json",
+        "source_revision": "4b08572eb18aa41e70794cdc9dcdc0829875126c",
+        "sha256": "0b90fecd9bc1911b05cd124f941d1f60f95e8db46afac7b2f4684264b5e71580"
+      },
+      "owner_acceptance": {
+        "kind": "component-release-descriptor-native-ci",
+        "evidence_revision": "4b08572eb18aa41e70794cdc9dcdc0829875126c",
+        "workflow": "CI",
+        "run_id": 48875659280,
+        "result": "success"
+      },
+      "dependency_lock": {
+        "scheme": "distribution-companion-npm-lock-v1",
+        "manifest": "ai-verse-data/723284b931159d0880aed60e67a9af2f87abf8f1/lock.json",
+        "manifest_sha256": "d0ab44e9f3840c23606fcad16747a9212d34810afa56ddb3862053a6a64dbfe3"
+      }
+    }
+  ],
+  "candidate_evidence": {
+    "path": "qualification/core-os-0.3.20-candidate-2026-12-12/candidate-evidence.json",
+    "sha256": "7915bc458d4f36429e761e7f8874ea5edf789f25004ccbecd2183f14401d8a50"
+  },
+  "system": {
+    "governance_contracts": [
+      {
+        "path": "docs/REPOSITORY-NETWORK-GOVERNANCE-CONTRACT.md",
+        "repository": "aiverse-filmmakers/AI-Verse-System",
+        "revision": "38724e9a985518c525d6c0cc407184c8dcd5f40b",
+        "sha256": "176e31dcf30e68c3c5934667d23e02ddf40a1a2de11d12dcc49b80c7f8117235"
+      },
+      {
+        "path": "docs/SAFE-UPDATE-AND-STATE-PRESERVATION-CONTRACT.md",
+        "repository": "aiverse-filmmakers/AI-Verse-System",
+        "revision": "38724e9a985518c525d6c0cc407184c8dcd5f40b",
+        "sha256": "c026818b118cd07c9539f6bbbc1d97be42493bdc680e824d1f0183811f6ec793"
+      }
+    ],
+    "revision": "38724e9a985518c525d6c0cc407184c8dcd5f40b"
+  },
+  "registry": {
+    "path": "governance/repository-registry.json",
+    "revision": "38724e9a985518c525d6c0cc407184c8dcd5f40b",
+    "sha256": "d0cd07396aaf849cf5baae155f1389cf93f0b0f881ffb96d0595de2b229050ab"
+  },
+  "repository_state": {
+    "path": "governance/repository-state.json",
+    "revision": "38724e9a985518c525d6c0cc407184c8dcd5f40b",
+    "scope": "core",
+    "sha256": "b6e71e87057da29322ac30f75702eaad27ab89d8703cb02e3fc68d5166a3773e"
+  },
+  "toolchain": {
+    "runtime_requirements": {
+      "git_lfs": true,
+      "node_min": "22.23.3",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "python_min": "3.11"
+    },
+    "dependency_locks": [
+      {
+        "repository": "aiverse-filmmakers/ai-verse-distribution",
+        "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+        "path": "src/aiverse_distribution/dependency_locks/ai-verse-data/723284b931159d0880aed60e67a9af2f87abf8f1/lock.json",
+        "sha256": "d0ab44e9f3840c23606fcad16747a9212d34810afa56ddb3862053a6a64dbfe3"
+      },
+      {
+        "repository": "aiverse-filmmakers/ai-verse-distribution",
+        "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+        "path": "src/aiverse_distribution/dependency_locks/ai-verse-data/723284b931159d0880aed60e67a9af2f87abf8f1/package-lock.json",
+        "sha256": "fa5c3e0f8df2c98fa48c4f7f163caff31a1ef16dc3e27223c217c38c6ff9ade3"
+      }
+    ]
+  },
+  "compatibility_migration": {
+    "compatibility_sha256": "8457c278cb6b582dcb82b80220290552d56dc12ecda6be6137c8d6a6600e5778",
+    "compatibility_inputs": [
+      {
+        "repository": "aiverse-filmmakers/AI-Verse-OS",
+        "revision": "db1561437d0f3dbc5c8727775a78697aed4b8308",
+        "path": "release/component-release.json",
+        "sha256": "949a0adb356e24e59348d20c9d500e996e96ef720476de38b7a7dc0f6439450e"
+      },
+      {
+        "repository": "aiverse-filmmakers/AI-Verse-Brain",
+        "revision": "9db8b7b42d9dffc6ad5b1da91529343c9f124557",
+        "path": "release/component-release.json",
+        "sha256": "3aa8382eeec58e10c2fa20effce563d5cad87f90d4f69065ffd7de79e9c6ac49"
+      },
+      {
+        "repository": "aiverse-filmmakers/AI-Verse-Memory",
+        "revision": "8d549b41a0892116bae979bcf37f59f02a23b0e3",
+        "path": "release/component-release.json",
+        "sha256": "8cafd8f2884514b35480e785ac7692f6d032361ed8ea888616462cb54f7b3f8b"
+      },
+      {
+        "repository": "aiverse-filmmakers/AI-Verse-Skills",
+        "revision": "334f1b2721e7efceddca8062844bf0d0b54c9cce",
+        "path": "release/component-release.json",
+        "sha256": "dbafca23d1b1016f6e9c44fb0c4884da8924afb07beae88ce17302935f2d08a4"
+      },
+      {
+        "repository": "aiverse-filmmakers/AI-Verse-Data",
+        "revision": "4b08572eb18aa41e70794cdc9dcdc0829875126c",
+        "path": "release/component-release.json",
+        "sha256": "0b90fecd9bc1911b05cd124f941d1f60f95e8db46afac7b2f4684264b5e71580"
+      },
+      {
+        "repository": "aiverse-filmmakers/ai-verse-distribution",
+        "revision": "f4d4cea3e2e13c479a52862ccbbfaf794dfbd7ef",
+        "path": "compatibility/matrix.json",
+        "sha256": "1b020b8b91a2a2ce2fbf835fba01964bfc1d521593633fc0d389742a949fd198"
+      }
+    ],
+    "transition_policy": {
+      "status": "accepted",
+      "qualification_ref": "qualification/core-os-0.3.20-candidate-2026-12-12/whole-product-qualification.json",
+      "cross_release_update_admitted": true,
+      "cross_release_rollback_admitted": false,
+      "admission_ref": "qualification/core-os-0.3.20-candidate-2026-12-12/whole-product-qualification.json",
+      "update_from": [
+        "core-os-0.3.17-candidate-2026-11-15",
+        "core-os-0.3.20-candidate-2026-12-12"
+      ],
+      "rollback_to": [
+        "core-os-0.3.20-candidate-2026-12-12"
+      ],
+      "state_rule": "owner-preserved",
+      "rollback_rule": "software-only-owner-state-preserved",
+      "preservation_evidence": {
+        "updates": {
+          "core-os-0.3.17-candidate-2026-11-15": {
+            "status": "accepted",
+            "kind": "whole-product-update-preservation",
+            "from": "core-os-0.3.17-candidate-2026-11-15",
+            "to": "core-os-0.3.20-candidate-2026-12-12",
+            "qualification_ref": "qualification/core-os-0.3.20-candidate-2026-12-12/whole-product-qualification.json"
+          },
+          "core-os-0.3.20-candidate-2026-12-12": {
+            "status": "accepted",
+            "kind": "self-transition-noop",
+            "from": "core-os-0.3.20-candidate-2026-12-12",
+            "to": "core-os-0.3.20-candidate-2026-12-12",
+            "qualification_ref": "qualification/core-os-0.3.20-candidate-2026-12-12/whole-product-qualification.json"
+          }
+        },
+        "rollbacks": {
+          "core-os-0.3.20-candidate-2026-12-12": {
+            "status": "accepted",
+            "kind": "self-transition-noop",
+            "from": "core-os-0.3.20-candidate-2026-12-12",
+            "to": "core-os-0.3.20-candidate-2026-12-12",
+            "qualification_ref": "qualification/core-os-0.3.20-candidate-2026-12-12/whole-product-qualification.json"
+          }
+        }
+      }
+    },
+    "owner_descriptor_bindings": [
+      {
+        "component_id": "ai-verse-os",
+        "path": "release/component-release.json",
+        "source_revision": "db1561437d0f3dbc5c8727775a78697aed4b8308",
+        "sha256": "949a0adb356e24e59348d20c9d500e996e96ef720476de38b7a7dc0f6439450e"
+      },
+      {
+        "component_id": "ai-verse-brain",
+        "path": "release/component-release.json",
+        "source_revision": "9db8b7b42d9dffc6ad5b1da91529343c9f124557",
+        "sha256": "3aa8382eeec58e10c2fa20effce563d5cad87f90d4f69065ffd7de79e9c6ac49"
+      },
+      {
+        "component_id": "ai-verse-memory",
+        "path": "release/component-release.json",
+        "source_revision": "8d549b41a0892116bae979bcf37f59f02a23b0e3",
+        "sha256": "8cafd8f2884514b35480e785ac7692f6d032361ed8ea888616462cb54f7b3f8b"
+      },
+      {
+        "component_id": "ai-verse-skills",
+        "path": "release/component-release.json",
+        "source_revision": "334f1b2721e7efceddca8062844bf0d0b54c9cce",
+        "sha256": "dbafca23d1b1016f6e9c44fb0c4884da8924afb07beae88ce17302935f2d08a4"
+      },
+      {
+        "component_id": "ai-verse-data",
+        "path": "release/component-release.json",
+        "source_revision": "4b08572eb18aa41e70794cdc9dcdc0829875126c",
+        "sha256": "0b90fecd9bc1911b05cd124f941d1f60f95e8db46afac7b2f4684264b5e71580"
+      }
+    ]
+  },
+  "qualification": {
+    "path": "qualification/core-os-0.3.20-candidate-2026-12-12/whole-product-qualification.json",
+    "sha256": "0a7e5bce3a0ab6f2300e2eb10581588d78614418c88f59c57a473d81a9f1828e",
+    "schema_version": "aiverse.distribution-whole-product-qualification/v1",
+    "status": "passed"
+  },
+  "preservation": {
+    "path": "qualification/core-os-0.3.20-candidate-2026-12-12/preservation-result.json",
+    "sha256": "1a9eaf9ca00a53a74c2ce002e6734ea9343096b08569e8d1d9e244c5786c607c"
+  },
+  "composed_acceptance": {
+    "path": "qualification/core-os-0.3.20-candidate-2026-12-12/composed-acceptance.json",
+    "sha256": "ae78b34c25df450e9e029c546598513f834220dab4fb09623a569be0c986dbb0"
+  },
+  "promotion": {
+    "path": "qualification/core-os-0.3.20-candidate-2026-12-12/promotion.json",
+    "sha256": "c39a1a93dd6835c4b77c0b65d5a10498cd7cfd79c49208eadb2804660f0726ce",
+    "schema_version": "aiverse.distribution-core-promotion/v1",
+    "mode": "normal",
+    "status": "applied",
+    "default_channel": true,
+    "automatic_update": true,
+    "system_sync": {
+      "status": "synchronized",
+      "repository_state_sha256": "b6e71e87057da29322ac30f75702eaad27ab89d8703cb02e3fc68d5166a3773e",
+      "debt_ids": [],
+      "debt_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "debt_snapshot": []
+    }
+  },
+  "previous_known_good_release": "core-os-0.3.17-candidate-2026-11-15",
+  "authority": {
+    "reconstruction_evidence_only": true,
+    "release_composition_authority": false,
+    "promotion_authority": false,
+    "channel_authority": false,
+    "registry_authority": false,
+    "repository_state_authority": false,
+    "owner_acceptance_authority": false,
+    "member_state_authority": false,
+    "user_state_recovery_authority": false
+  }
+}

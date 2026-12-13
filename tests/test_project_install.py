@@ -133,7 +133,7 @@ class ProjectInstallTests(unittest.TestCase):
             configure_lfs({"GIT_CONFIG_COUNT": "invalid"})
 
     def test_owner_children_use_private_package_imports(self):
-        with patch("aiverse_distribution.project_install.run", return_value=SimpleNamespace(stdout='{"state":"ready"}')) as run:
+        with patch("aiverse_distribution.project_install.run", return_value=SimpleNamespace(stderr="", stdout='{"state":"ready"}')) as run:
             result = _child_json(Path("private-python"), ["status"], {"PYTHONPATH": ""})
         self.assertEqual(run.call_args.args[0][:4], ["private-python", "-I", "-B", "-m"])
         self.assertEqual(run.call_args.args[0][4], "aiverse_distribution.entrypoint")

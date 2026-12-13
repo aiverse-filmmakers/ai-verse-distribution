@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
-from .process import CommandResult, run
+from .process import CommandResult, ProcessError, run
 from .state import StateStore
 
 
@@ -173,6 +174,48 @@ def _skills(source: Path, *args: str) -> List[str]:
     root = os.environ.get("AI_VERSE_SKILLS_ROOT")
     options = ["--root", str(Path(root).expanduser().resolve())] if root else []
     return [sys.executable, str(source / "installer" / "aiverse_skills.py"), *options, *args]
+
+
+# Skills exits 3 when everything installed except some third party downloads.
+SKILLS_PARTIAL_EXIT = 3
+SKILLS_GIT_TIMEOUT_ENV = "AIVERSE_GIT_TIMEOUT"
+# Seconds one download may take: first try, then a longer one for slow connections.
+SKILLS_GIT_TIMEOUTS = ("300", "900")
+PARTIAL_SKILLS_NOTE = "Note: some third party skills could not be downloaded"
+
+
+def _missing_skills(stdout: str) -> List[str]:
+    try:
+        return [str(x) for x in json.loads(stdout).get("failed_packages", [])]
+    except (ValueError, AttributeError):
+        found = re.search(r"^Skipped[^:\n]*: (.+)$", stdout, re.M)
+        return [x.strip() for x in found.group(1).split(",")] if found else []
+
+
+def fetch_skills(source: Path, *args: str, runner=run) -> CommandResult:
+    """Run Skills install or update without letting one slow third party download stop AI-Verse.
+
+    A partial result is retried once with a longer limit; what was already downloaded is
+    reused. If something is still missing, the rest is installed and healthy, so this says
+    what is missing and how to add it, and carries on. Every other failure still stops.
+    """
+    chosen = os.environ.get(SKILLS_GIT_TIMEOUT_ENV)
+    partial: Optional[ProcessError] = None
+    for limit in SKILLS_GIT_TIMEOUTS:
+        try:
+            return runner(_skills(source, *args), cwd=source, env={SKILLS_GIT_TIMEOUT_ENV: chosen or limit})
+        except ProcessError as exc:
+            if exc.returncode != SKILLS_PARTIAL_EXIT:
+                raise
+            partial = exc
+    assert partial is not None
+    missing = _missing_skills(partial.stdout)
+    print(
+        PARTIAL_SKILLS_NOTE + (f" ({', '.join(missing)})" if missing else "")
+        + ". Everything else is installed. To add them later: aiverse component update ai-verse-skills",
+        file=sys.stderr, flush=True,
+    )
+    return CommandResult(partial.argv, partial.returncode, partial.stdout, partial.stderr)
 
 
 
@@ -596,9 +639,9 @@ def owner_update(component_id: str, *, root: Path, source: Path, revision: str, 
         ])
     if component_id == "ai-verse-skills":
         if revision in SUPPORTED_SKILLS_REVISIONS:
-            result = run(_skills(source, "update", "--json"), cwd=source)
+            result = fetch_skills(source, "update", "--json", runner=run)
         else:
-            result = run(_skills(source, "update"), cwd=source)
+            result = fetch_skills(source, "update", runner=run)
         list_skills_for_chats(source, root)
         return result
     if component_id == "ai-verse-data":

@@ -35,7 +35,7 @@ jobs:
         if: runner.os != 'Windows'
         env:
           AIVERSE_BOOTSTRAP_NO_SYSTEM_PYTHON: '1'
-        run: sh scripts/bootstrap.sh --help
+        run: ./scripts/bootstrap.sh --help
       - name: No-existing-Python entry on Windows
         if: runner.os == 'Windows'
         env:
